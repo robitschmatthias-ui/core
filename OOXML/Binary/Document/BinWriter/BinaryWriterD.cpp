@@ -250,6 +250,15 @@ void BinaryCommonWriter::WriteTcBorders(const OOX::Logic::CTcBorders& Borders)
 	{
 		WriteBorder(c_oSerBordersType::insideV, Borders.m_oInsideV.get());
 	}
+	//Diagonals (w:tl2br, w:tr2bl): the editor shows them and the reader already writes them back to the docx
+	if (Borders.m_oTL2BR.IsInit())
+	{
+		WriteBorder(c_oSerBordersType::tl2br, Borders.m_oTL2BR.get());
+	}
+	if (Borders.m_oTR2BL.IsInit())
+	{
+		WriteBorder(c_oSerBordersType::tr2bl, Borders.m_oTR2BL.get());
+	}
 }
 void BinaryCommonWriter::WritePBorders(const OOX::Logic::CPBdr& Borders)
 {
